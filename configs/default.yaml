@@ -1,0 +1,47 @@
+project:
+  name: "sentinel"
+  description: >
+    From-scratch PyTorch reimplementation reproducing PatchCore, benchmarked against
+    a classical CV baseline and optimized into a lightweight, PyTorch-free ONNX + FAISS
+    CPU microservice.
+
+dataset:
+  root: "./data/mvtec_ad"
+  resize: 256
+  crop_size: 224
+  fit_ratio: 0.85
+  seed: 42
+  categories:
+    - bottle
+    - metal_nut
+    - transistor
+    - hazelnut
+    - tile
+  all_categories:
+    - bottle
+    - cable
+    - capsule
+    - carpet
+    - grid
+    - hazelnut
+    - leather
+    - metal_nut
+    - pill
+    - screw
+    - tile
+    - toothbrush
+    - transistor
+    - wood
+    - zipper
+
+calibration:
+  val_quantile: 0.98
+  aupro_max_fpr: 0.30
+  aupro_num_thresholds: 250
+
+classical_baseline:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+  template_aggregation: "median"
+  ssim_sigma: 1.5
+  image_score_quantile: 0.995

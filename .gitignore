@@ -1,11 +1,14 @@
 .venv/
+.backup_v0/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 data/
-artifacts/*
-!artifacts/.gitkeep
 mlruns/
+artifacts/
+*.onnx
+*.faiss
 .DS_Store

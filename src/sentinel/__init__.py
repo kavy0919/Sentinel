@@ -1,3 +1,8 @@
-"""SENTINEL: From-scratch PatchCore (Roth et al., CVPR 2022) on MVTec AD (CC BY-NC-SA 4.0)."""
+"""SENTINEL: Edge MLOps & PatchCore Industrial Visual Inspection."""
 
-__version__ = "0.1.0"
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+os.environ.setdefault("OMP_NUM_THREADS", "1")

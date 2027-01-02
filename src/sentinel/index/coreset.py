@@ -14,9 +14,9 @@ class RandomLinearProjector:
         self.seed = seed
         rng = np.random.default_rng(seed)
         scale = 1.0 / np.sqrt(float(out_dim))
-        self.weight: np.ndarray = (
-            rng.standard_normal((in_dim, out_dim)) * scale
-        ).astype(np.float32)  # Shape: (1536, 128) float32
+        self.weight: np.ndarray = (rng.standard_normal((in_dim, out_dim)) * scale).astype(
+            np.float32
+        )  # Shape: (1536, 128) float32
 
     def transform(self, features: np.ndarray) -> np.ndarray:
         """Project (..., 1536) float32 features into (..., 128) float32 space."""
@@ -65,7 +65,9 @@ def build_coreset_memory_bank(
     store_projected: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, RandomLinearProjector]:
     """Flatten (N_fit, 784, 1536) patches, run greedy coreset in 128-d, and return memory bank."""
-    flat = np.asarray(fit_patches, dtype=np.float32).reshape(-1, fit_patches.shape[-1])  # (N_patches, 1536)
+    flat = np.asarray(fit_patches, dtype=np.float32).reshape(
+        -1, fit_patches.shape[-1]
+    )  # (N_patches, 1536)
     projector = RandomLinearProjector(in_dim=flat.shape[1], out_dim=proj_dim, seed=seed)
     projected = projector.transform(flat)  # Shape: (N_patches, 128) float32
     indices = greedy_kcenter_coreset(projected, ratio=ratio, seed=seed)  # Shape: (M,) int64

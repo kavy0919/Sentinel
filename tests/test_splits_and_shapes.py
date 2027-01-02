@@ -64,7 +64,7 @@ def test_shapes_dtypes_and_binary_mask_alignment(synthetic_mvtec: Path) -> None:
     norm_img, norm_mask, norm_lbl, _ = fit_ds[0]  # Shapes: (224, 224, 3), (224, 224)
     assert norm_img.shape == (224, 224, 3) and norm_img.dtype == np.uint8
     assert norm_mask.shape == (224, 224) and norm_mask.dtype == np.uint8
-    assert norm_lbl == 0 and int( norm_mask.sum() ) == 0
+    assert norm_lbl == 0 and int(norm_mask.sum()) == 0
 
     bad_idx = next(i for i, s in enumerate(test_ds.samples) if s.label == 1)
     bad_img, bad_mask, bad_lbl, defect = test_ds[bad_idx]  # Shapes: (224, 224, 3), (224, 224)

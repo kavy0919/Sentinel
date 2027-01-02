@@ -21,7 +21,9 @@ from sentinel.index.faiss_scorer import FaissPatchScorer
 from sentinel.metrics.evaluation import roc_auc_score
 
 
-def _bench_latencies_ms(fn, sample_nchw: np.ndarray, scorer: FaissPatchScorer, runs: int = 30) -> tuple[float, float]:
+def _bench_latencies_ms(
+    fn, sample_nchw: np.ndarray, scorer: FaissPatchScorer, runs: int = 30
+) -> tuple[float, float]:
     for _ in range(3):
         scorer.score_patches(fn(sample_nchw)[0])
     times: list[float] = []
@@ -82,7 +84,9 @@ def main() -> None:
 
         for name, size_mb, fn in engines:
             p50, p95 = _bench_latencies_ms(fn, test_xs[0], scorer, runs=25)
-            scores = np.array([scorer.score_patches(fn(x)[0])[0] for x in test_xs], dtype=np.float64)
+            scores = np.array(
+                [scorer.score_patches(fn(x)[0])[0] for x in test_xs], dtype=np.float64
+            )
             auroc = float(roc_auc_score(labels, scores))
             row: dict[str, str | float] = {
                 "category": cat,
@@ -99,7 +103,9 @@ def main() -> None:
                 f"p50={p50:6.2f}ms | p95={p95:6.2f}ms | AUROC={auroc:.4f}"
             )
 
-    (out_dir / "phase3_onnx_benchmark.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (out_dir / "phase3_onnx_benchmark.json").write_text(
+        json.dumps(results, indent=2), encoding="utf-8"
+    )
     print(f"Saved ONNX models & CPU benchmark -> {out_dir}")
 
 

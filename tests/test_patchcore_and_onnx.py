@@ -59,9 +59,7 @@ def test_fastapi_health_and_inspect_endpoint(
 ) -> None:
     onnx_file = export_extractor_fp32(tmp_path / "serve.onnx", pretrained=False)
     rng = np.random.default_rng(3)
-    scorer = FaissPatchScorer(
-        rng.standard_normal((32, 1536), dtype=np.float32), threshold=1.5
-    )
+    scorer = FaissPatchScorer(rng.standard_normal((32, 1536), dtype=np.float32), threshold=1.5)
     scorer.save(tmp_path / "models" / "bottle")
 
     monkeypatch.setenv("SENTINEL_ONNX_PATH", str(onnx_file))

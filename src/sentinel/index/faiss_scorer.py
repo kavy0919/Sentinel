@@ -32,9 +32,7 @@ class FaissPatchScorer:
         self.gaussian_sigma = gaussian_sigma
         self.threshold = float(threshold)
         self.proj_weight = (
-            np.ascontiguousarray(proj_weight, dtype=np.float32)
-            if proj_weight is not None
-            else None
+            np.ascontiguousarray(proj_weight, dtype=np.float32) if proj_weight is not None else None
         )
 
         if sys.platform == "darwin":

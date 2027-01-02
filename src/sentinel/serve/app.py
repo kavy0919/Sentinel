@@ -69,9 +69,7 @@ def load_runtime() -> None:
     default_fp32 = Path("artifacts/phase3/extractor_fp32.onnx")
     env_onnx = os.environ.get("SENTINEL_ONNX_PATH")
     onnx_path = (
-        Path(env_onnx)
-        if env_onnx
-        else (default_int8 if default_int8.exists() else default_fp32)
+        Path(env_onnx) if env_onnx else (default_int8 if default_int8.exists() else default_fp32)
     )
     models_dir = Path(os.environ.get("SENTINEL_MODELS_DIR", "artifacts/phase2/models"))
     threads = int(os.environ.get("SENTINEL_ORT_THREADS", "4"))
